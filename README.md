@@ -1,4 +1,10 @@
-# Announcement: We have upgraded bybit API from v3 to v5 due to bybit will discontinue v3 on August 31, 2024. We've moved derivatives support from bybit-derivatives to bybit and updated documentations accordingly (See #specify-instrument-type section). We've also added websocket balance/position realtime update support on bybit. In addition, please use bybit's Unified Trading Account (https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Unified-Trading-Account) for best API support. Thank you.
+# CCAPI · C++ exchange connectivity
+
+This fork tracks [crypto-chassis/ccapi](https://github.com/crypto-chassis/ccapi), a header-only C++ library for market data and execution management. The repository also includes language bindings and runnable examples.
+
+[Explore the examples](example/) · [Browse the C++ headers](include/) · [Language bindings](binding/)
+
+**Bybit compatibility.** This snapshot uses Bybit API v5, with derivatives and WebSocket balance and position updates under the Bybit integration. See the [Unified Trading Account guide](https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Unified-Trading-Account).
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->

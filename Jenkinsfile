@@ -46,9 +46,9 @@ pipeline {
                 script {
                     sh """
                     if [ -f "${TARGET_PATH}" ]; then
-                        echo "Приложение скомпилировано ${TARGET_PATH}..."
+                        echo "Built executable ${TARGET_PATH}..."
                     else
-                        echo "Ошибка: файл ${TARGET_PATH} не найден."
+                        echo "Missing executable: ${TARGET_PATH}."
                         exit 1
                     fi
                     """
@@ -59,10 +59,10 @@ pipeline {
 
     post {
         failure {
-            echo 'Сборка завершилась с ошибкой.'
+            echo 'Build failed.'
         }
         success {
-            echo 'Сборка и запуск завершены успешно.'
+            echo 'Build and run completed successfully.'
         }
     }
 }

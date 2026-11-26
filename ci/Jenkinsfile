@@ -22,7 +22,7 @@ pipeline {
              'market_making',
              'override_exchange_url_at_runtime',
              'utility_set_timer'],
-            description: 'Выберите целевой исполняемый файл для сборки'
+            description: 'Choose the executable to build'
         )
     }
 
@@ -30,7 +30,7 @@ pipeline {
         stage('Prepare Environment') {
             steps {
                 script {
-                    // Устанавливаем переменные
+                    // Set the build variables
                     env.BUILD_DIR = "example/build"
                     env.TARGET_PATH = "./${BUILD_DIR}/${params.TARGET}"
                 }
@@ -39,7 +39,7 @@ pipeline {
 
         stage('Create Build Directory') {
             steps {
-                // Создаем папку для сборки, если она не существует
+                // Create the build directory if needed
                 sh """
                 if [ ! -d "${BUILD_DIR}" ]; then
                     mkdir -p ${BUILD_DIR}
@@ -50,7 +50,7 @@ pipeline {
 
         stage('Run CMake') {
             steps {
-                // Переходим в папку сборки и запускаем CMake для генерации Makefile
+                // Run CMake in the build directory to generate the Makefile
                 sh """
                 cd ${BUILD_DIR}
                 cmake ..
@@ -60,7 +60,7 @@ pipeline {
 
         stage('Build Project') {
             steps {
-                // Сборка проекта с использованием CMake
+                // Build the project with CMake
                 sh """
                 cd ${BUILD_DIR}
                 cmake --build . --target ${params.TARGET}
@@ -71,12 +71,12 @@ pipeline {
         stage('Run Executable') {
             steps {
                 script {
-                    // Проверяем, существует ли скомпилированный файл, и если да, запускаем его
+                    // Run the executable if the build produced it
                     sh """
                     if [ -f "example/build/src/${params.TARGET}/${params.TARGET}" ]; then
-                        echo "Приложение скомпилировано ${TARGET_PATH}..."
+                        echo "Built executable ${TARGET_PATH}..."
                     else
-                        echo "Ошибка: файл ${TARGET_PATH} не найден."
+                        echo "Missing executable: ${TARGET_PATH}."
                         exit 1
                     fi
                     """
@@ -87,10 +87,10 @@ pipeline {
 
     post {
         failure {
-            echo 'Сборка завершилась с ошибкой.'
+            echo 'Build failed.'
         }
         success {
-            echo 'Сборка и запуск завершены успешно.'
+            echo 'Build and run completed successfully.'
         }
     }
 }
